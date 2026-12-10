@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace muqsit\invmenu\type\graphic\network;
 
+use LogicException;
 use muqsit\invmenu\session\InvMenuInfo;
 use muqsit\invmenu\session\PlayerSession;
 use pocketmine\network\mcpe\protocol\ContainerOpenPacket;
@@ -17,9 +18,11 @@ final class MultiInvMenuGraphicNetworkTranslator implements InvMenuGraphicNetwor
 		readonly private array $translators
 	){}
 
-	public function translate(PlayerSession $session, InvMenuInfo $current, ContainerOpenPacket $packet) : void{
+	public function translate(PlayerSession $session, InvMenuInfo $current, ContainerOpenPacket $packet) : ContainerOpenPacket{
 		foreach($this->translators as $translator){
-			$translator->translate($session, $current, $packet);
+			$packet = $translator->translate($session, $current, $packet);
+			$packet instanceof ContainerOpenPacket || throw new LogicException("Cannot chain a translator that does not return " . ContainerOpenPacket::class);
 		}
+		return $packet;
 	}
 }

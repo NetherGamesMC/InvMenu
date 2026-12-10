@@ -7,7 +7,7 @@
 		"php": "^8.0"
 	},
 	"require-dev": {
-		"phpstan/phpstan": "1.2.0",
+		"phpstan/phpstan": "2.1.29",
 		"nethergamesmc/pocketmine-mp": "dev-stable"
 	},
 	"repositories": [

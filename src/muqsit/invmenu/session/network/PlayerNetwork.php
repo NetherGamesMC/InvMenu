@@ -57,7 +57,7 @@ final class PlayerNetwork{
 	 *
 	 * @param self::DELAY_TYPE_* $type
 	 * @param int $wait_ms
-	 * @param Closure(bool) : bool $then
+	 * @param Closure(bool) : void $then
 	 */
 	public function waitUntil(int $type, int $wait_ms, Closure $then) : void{
 		if($wait_ms <= 0 && $this->queue->isEmpty()){

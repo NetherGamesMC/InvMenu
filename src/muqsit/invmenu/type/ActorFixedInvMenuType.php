@@ -34,7 +34,7 @@ final class ActorFixedInvMenuType implements FixedInvMenuType{
 		return $this->size;
 	}
 
-	public function createGraphic(InvMenu $menu, Player $player) : ?InvMenuGraphic{
+	public function createGraphic(InvMenu $menu, Player $player) : InvMenuGraphic{
 		return new ActorInvMenuGraphic($this->actor_identifier, $this->actor_runtime_identifier, $this->actor_metadata, $this->network_translator);
 	}
 
