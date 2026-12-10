@@ -8,7 +8,9 @@ use Closure;
 use muqsit\invmenu\session\network\handler\PlayerNetworkHandler;
 use pocketmine\network\mcpe\NetworkSession;
 use pocketmine\network\mcpe\protocol\NetworkStackLatencyPacket;
+use pocketmine\network\mcpe\protocol\ProtocolInfo;
 use SplQueue;
+use function method_exists;
 
 final class PlayerNetwork{
 
@@ -44,7 +46,9 @@ final class PlayerNetwork{
 	 * @param Closure(bool) : bool $then
 	 */
 	public function wait(int $type, Closure $then) : void{
-		$entry = $this->handler->createNetworkStackLatencyEntry($then, $this->network_session->getProtocolId());
+		// @phpstan-ignore function.alreadyNarrowedType
+		$protocol_id = method_exists($this->network_session, "getProtocolId") ? $this->network_session->getProtocolId() : ProtocolInfo::CURRENT_PROTOCOL;
+		$entry = $this->handler->createNetworkStackLatencyEntry($then, $protocol_id);
 		if($this->current !== null){
 			$this->queue->enqueue($entry);
 		}else{

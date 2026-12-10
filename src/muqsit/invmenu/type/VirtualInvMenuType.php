@@ -11,17 +11,19 @@ use muqsit\invmenu\type\graphic\VirtualInvMenuGraphic;
 use pocketmine\inventory\Inventory;
 use pocketmine\network\mcpe\protocol\ProtocolInfo;
 use pocketmine\player\Player;
+use function method_exists;
 
 final class VirtualInvMenuType implements InvMenuType{
 
 	public function __construct(
 		readonly public int $size,
-		// virtual containers are only understood by clients on v26.70 or newer
 		readonly private ?InvMenuType $legacy = null
 	){}
 
 	public function createGraphic(InvMenu $menu, Player $player) : ?InvMenuGraphic{
-		if($this->legacy !== null && $player->getNetworkSession()->getProtocolId() < ProtocolInfo::PROTOCOL_1_26_70){
+		$network = $player->getNetworkSession();
+		// @phpstan-ignore function.alreadyNarrowedType
+		if($this->legacy !== null && method_exists($network, "getProtocolId") && $network->getProtocolId() < ProtocolInfo::PROTOCOL_1_26_70){
 			return $this->legacy->createGraphic($menu, $player);
 		}
 		return new VirtualInvMenuGraphic($menu->getName() ?? "Inventory", $this->size);

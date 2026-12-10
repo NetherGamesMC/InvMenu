@@ -9,14 +9,17 @@ use pocketmine\block\tile\Chest;
 use pocketmine\math\Facing;
 use pocketmine\math\Vector3;
 use pocketmine\world\World;
+use function max;
 
 final class InvMenuTypeHelper{
 
 	public const NETWORK_WORLD_Y_MIN = -64;
 	public const NETWORK_WORLD_Y_MAX = 320;
 
-	public static function getBehindPositionOffset() : Vector3{
-		return new Vector3(0, -2, 0);
+	public static function getBehindPosition(Vector3 $position) : Vector3{
+		$origin = $position->add(0, -2, 0)->floor();
+		$origin->y = max($origin->y, self::NETWORK_WORLD_Y_MIN);
+		return $origin;
 	}
 
 	public static function isValidYCoordinate(float $y) : bool{
